@@ -1,0 +1,21 @@
+#include <stdio.h>
+
+int main()
+{
+    int a[5] = {10, 20, 30, 40, 50};
+    int *p = a;
+
+    printf("Original value = %d\n", *p);
+
+    p++;
+    printf("After increment = %d\n", *p);
+
+    p--;
+    printf("After decrement = %d\n", *p);
+
+    printf("Addition (p + 2) = %d\n", *(p + 2));
+
+    printf("Subtraction (p + 3) = %d\n", *(p + 3));
+
+    return 0;
+}
