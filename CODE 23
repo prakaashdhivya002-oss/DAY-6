@@ -1,0 +1,48 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+int main()
+{
+    char *p;
+    int i, vowels = 0, consonants = 0;
+    int size;
+
+    printf("Enter maximum string size: ");
+    scanf("%d", &size);
+
+    if(size <= 0 || size > 10000)
+        return 0;
+
+    p = malloc(size * sizeof(char));
+
+    if(p == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    printf("Enter a string: ");
+    scanf(" %9999[^\n]", p);
+
+    for(i = 0; p[i] != '\0'; i++)
+    {
+        char ch = tolower((unsigned char)p[i]);
+
+        if(isalpha((unsigned char)ch))
+        {
+            if(ch == 'a' || ch == 'e' || ch == 'i' ||
+               ch == 'o' || ch == 'u')
+                vowels++;
+            else
+                consonants++;
+        }
+    }
+
+    printf("Vowels = %d\n", vowels);
+    printf("Consonants = %d", consonants);
+
+    free(p);
+
+    return 0;
+}
